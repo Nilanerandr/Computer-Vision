@@ -1,0 +1,22 @@
+{
+  "name": "faceapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "@tensorflow/tfjs": "^4.22.0",
+    "electron": "^40.6.0",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "electron-reload": "^2.0.0-alpha.1"
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1><i class="fas fa-camera-retro"></i> FaceApp</h1>
+            <div class="sidebar-divider"></div>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-tab active" data-tab="webcam">
+                <i class="fas fa-video"></i><span>Détection</span>
+            </button>
+            <button class="nav-tab" data-tab="add">
+                <i class="fas fa-user-plus"></i><span>Ajouter</span>
+            </button>
+            <button class="nav-tab" data-tab="list">
+                <i class="fas fa-users"></i><span>Liste</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <!-- Webcam -->
+        <section id="webcam-tab" class="tab-content active">
+            <div class="webcam-container">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="overlay"></canvas>
+                <div id="face-name" class="face-label">Aucun visage détecté</div>
+                <div class="detection-stats">Statut: En attente</div>
+            </div>
+        </section>
+
+        <!-- Formulaire -->
+        <section id="add-tab" class="tab-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fas fa-user-plus"></i> Enregistrement</h2>
+                </div>
+                <form id="person-form" class="form-layout">
+                    <!-- Inputs gauche -->
+                    <div class="form-inputs">
+                        <div class="form-group">
+                            <label>Nom complet <span class="required">*</span></label>
+                            <input type="text" id="name" placeholder="Jean Dupont" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ville</label>
+                            <input type="text" id="city" placeholder="Antananarivo">
+                        </div>
+                        <div class="form-group">
+                            <label>Rôle <span class="required">*</span></label>
+                            <select id="role" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">Utilisateur</option>
+                                <option value="guest">Invité</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                    </div>
+                    
+                    <!-- Upload droite -->
+                    <div class="form-upload">
+                        <div class="upload-area">
+                            <input type="file" id="photo" accept="image/*" required>
+                            <label for="photo" class="upload-placeholder">
+                                <i class="fas fa-image"></i>
+                                <span>Cliquer pour ajouter photo</span>
+                            </label>
+                            <div class="image-preview" id="image-preview">
+                                <img id="preview-img" class="preview-image">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- DataGrid -->
+        <section id="list-tab" class="tab-content">
+            <div class="datagrid-wrapper">
+                <div class="datagrid-header">
+                    <h2>Personnes Enregistrées</h2>
+                    <div class="header-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Rechercher par nom, ville...">
+                    </div>
+                </div>
+                <div class="datagrid-table">
+                    <div class="table-header">
+                        <div class="header-cell"><input type="checkbox" id="select-all"></div>
+                        <div class="header-cell photo">Photo</div>
+                        <div class="header-cell name">Nom</div>
+                        <div class="header-cell city">Ville</div>
+                        <div class="header-cell role">Rôle</div>
+                        <div class="header-cell date">Inscrit</div>
+                        <div class="header-cell actions">Actions</div>
+                    </div>
+                    <div class="table-body" id="table-body">
+                        <!-- Rempli par JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script type="module" src="index.js"></script>
+</body>
+</html>
