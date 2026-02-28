@@ -30,6 +30,7 @@ body {
     color: #f1f5f9;
     height: 100vh;
     overflow: hidden;
+    color: white;
 }
 
 .app-container {
@@ -48,16 +49,23 @@ body {
     border-radius: 0.5vw;
     box-shadow: 0.5vw 0.5vw 0.3vw rgba(14, 14, 14, 0.1);
     border: solid rgb(69, 67, 67) 0.1vw;
+    background: rgb(22, 22, 22);
+    /* color :white !important */
 }
 
 .sidebar-header {
-    padding: 24px 20px;
+    /* padding: 24px 30px; */
     /* border-bottom: 1px solid var(--gray-200); */
     /* border-radius: var(--radius) var(--radius) 0 0 solid black !important; */
     border: solid rgb(69, 67, 67) 0.1vw;
     border-radius: 0.5vw;
     box-shadow: 0vw 0.5vw 0.3vw rgba(14, 14, 14, 0.1);
+    height: 15%;
+    padding-left: 4vw;
+    padding-top: 2.2vw;
 }
+
+
 
 .sidebar-header h1 {
     font-size: 22px;
@@ -87,23 +95,24 @@ body {
     padding: 16px 20px;
     border: none;
     background: none;
-    color: var(--gray-600);
+    color:white;
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
-    border-left: 3px solid transparent;
-    border-radius: 1vw;
+    /* border-left: 3px solid transparent; */
+    border: solid gray 0.1vw;
+    border-radius: 0.5vw;
 }
 
-.nav-tab:hover {
+/* .nav-tab:hover {
     background: var(--gray-50);
     color: var(--gray-900);
     border-radius: 1vw;
-}
+} */
 
 .nav-tab.active {
-    background: var(--gray-50);
+    background: gray;
     color: var(--gray-900);
     border-left-color: var(--gray-700);
 }
@@ -188,7 +197,7 @@ body {
     padding: 40px;
     display: flex;
     flex-direction: column;
-    background: var(--white);
+    background: rgb(23, 23, 23);
 }
 
 .form-header {
@@ -196,7 +205,7 @@ body {
 }
 
 .form-header h2 {
-    color: var(--gray-900);
+    color: white;
     font-size: 28px;
     font-weight: 700;
     display: flex;
@@ -219,6 +228,7 @@ body {
     flex-direction: column;
     gap: 20px;
     height: 100%;
+    /* background-color: gray; */
 }
 
 .form-upload {
@@ -232,7 +242,7 @@ body {
 }
 
 .form-group label {
-    color: var(--gray-700);
+    color: white;
     font-weight: 600;
     margin-bottom: 12px;
     font-size: 15px;
@@ -247,7 +257,7 @@ input, select {
     padding: 0 20px;
     border: 2px solid var(--gray-200);
     border-radius: var(--radius);
-    background: var(--white);
+    background: rgb(76, 75, 75);
     color: var(--gray-900);
     font-size: 16px;
     transition: var(--transition);
@@ -276,13 +286,13 @@ input:focus, select:focus {
     justify-content: center;
     cursor: pointer;
     transition: var(--transition);
-    background: var(--gray-50);
+    background: gray;
     margin: 0;
 }
 
 .upload-placeholder:hover {
     border-color: var(--gray-500);
-    background: var(--gray-100);
+    background: rgb(170, 170, 170);
 }
 
 .upload-placeholder i {
@@ -301,7 +311,7 @@ input:focus, select:focus {
     border: 2px solid var(--gray-200);
     border-radius: var(--radius);
     overflow: hidden;
-    background: var(--gray-100);
+    background: gray;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -316,7 +326,7 @@ input:focus, select:focus {
 
 .btn-submit {
     height: 56px;
-    background: linear-gradient(135deg, var(--gray-800), var(--gray-900));
+    background: black;
     color: white;
     border: none;
     border-radius: var(--radius);
@@ -342,7 +352,8 @@ input:focus, select:focus {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    background: var(--white);
+   background: rgb(22, 22, 22);
+   color: white;
 }
 
 .datagrid-header {
@@ -354,7 +365,7 @@ input:focus, select:focus {
 }
 
 .datagrid-header h2 {
-    color: var(--gray-900);
+    color: white;
     font-size: 24px;
     font-weight: 700;
 }
@@ -380,8 +391,8 @@ input:focus, select:focus {
     padding: 0 20px 0 48px;
     border: 2px solid var(--gray-200);
     border-radius: var(--radius);
-    background: var(--white);
-    color: var(--gray-900);
+    background: rgb(85, 85, 85);
+    color: white;
     font-size: 15px;
     transition: var(--transition);
 }
@@ -394,18 +405,19 @@ input:focus, select:focus {
 
 .datagrid-table {
     flex: 1;
-    background: white;
+    background: rgb(36, 36, 36);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    border: solid gray 0.1vw;
 }
 
 .table-header {
     display: grid;
     grid-template-columns: 48px 64px 220px 160px 100px 120px 120px;
-    background: var(--gray-900);
+    background: rgb(22, 22, 22);;
     color: white;
     font-weight: 600;
     font-size: 13px;
@@ -432,7 +444,7 @@ input:focus, select:focus {
 }
 
 .table-row:hover {
-    background: var(--gray-50);
+    background: rgb(19, 19, 19);
 }
 
 .table-row:last-child {
@@ -444,7 +456,7 @@ input:focus, select:focus {
     display: flex;
     align-items: center;
     font-size: 14px;
-    color: var(--gray-700);
+    color: white;
 }
 
 .cell.photo img {
@@ -462,9 +474,9 @@ input:focus, select:focus {
     font-weight: 600;
 }
 
-.role-admin { background: rgba(34,197,94,0.1); color: #10b981; }
-.role-user { background: rgba(59,130,246,0.1); color: #3b82f6; }
-.role-guest { background: rgba(245,158,11,0.1); color: #f59e0b; }
+.role-admin { background:none; color: white; }
+.role-user { background: none; color:white; }
+.role-guest { background:none; color:white; }
 
 .cell.actions {
     gap: 8px;
@@ -532,4 +544,13 @@ input:focus, select:focus {
     .main-content {
         padding-left: 0;
     }
+}
+.debug-panel{
+    display: none;
+}
+#debug-console{
+    display: none;
+}
+h1{
+    color: white !important;
 }

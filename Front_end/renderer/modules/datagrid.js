@@ -11,28 +11,42 @@ export class DatagridModule {
     }
 
     init() {
-        this.selectAllCheckbox.addEventListener('change', (e) => this.handleSelectAll(e));
+        // ✅ CORRECTION : Délégation d'événements pour checkboxes et boutons
+        this.tableBody.addEventListener('change', (e) => {
+            if (e.target.type === 'checkbox') {
+                this.updateBulkDelete();
+            }
+        });
+        
         this.tableBody.addEventListener('click', (e) => this.handleRowClick(e));
+        this.selectAllCheckbox.addEventListener('change', (e) => this.handleSelectAll(e));
         this.searchInput.addEventListener('input', (e) => this.handleSearch(e));
+        
+        // ✅ Bulk delete si bouton existe
+        if (this.bulkDeleteBtn) {
+            this.bulkDeleteBtn.addEventListener('click', () => this.handleBulkDelete());
+        }
+        
         this.renderDatagrid();
     }
 
     renderDatagrid(filteredPersons = this.persons) {
         this.tableBody.innerHTML = '';
+        
         filteredPersons.forEach(person => {
             const row = document.createElement('div');
             row.className = 'table-row';
             row.dataset.id = person.id;
             row.innerHTML = `
-                <div class="cell"><input type="checkbox"></div>
+                <div class="cell"><input type="checkbox" value="${person.id}"></div>
                 <div class="cell photo">
                     <img src="${person.photo}" alt="${person.name}" 
                          onerror="this.src='https://via.placeholder.com/44?text=U'">
                 </div>
                 <div class="cell name">${person.name}</div>
-                <div class="cell city">${person.city}</div>
+                <div class="cell city">${person.city || 'N/A'}</div>
                 <div class="cell role role-${person.role}">${person.role}</div>
-                <div class="cell date">${person.date}</div>
+                <div class="cell date">${person.date || 'N/A'}</div>
                 <div class="cell actions">
                     <button class="btn-action btn-edit" title="Modifier">
                         <i class="fas fa-edit"></i>
@@ -45,23 +59,37 @@ export class DatagridModule {
             this.tableBody.appendChild(row);
         });
         
-        document.querySelector('.datagrid-header h2').textContent = 
-            `Personnes Enregistrées (${filteredPersons.length})`;
+        // ✅ Mise à jour du compteur
+        const header = document.querySelector('.datagrid-header h2');
+        if (header) {
+            header.textContent = `Personnes Enregistrées (${filteredPersons.length})`;
+        }
     }
 
     handleSelectAll(e) {
-        document.querySelectorAll('.table-body input[type="checkbox"]').forEach(cb => {
+        document.querySelectorAll('#table-body input[type="checkbox"]').forEach(cb => {
             cb.checked = e.target.checked;
         });
         this.updateBulkDelete();
     }
 
     handleRowClick(e) {
+        const row = e.target.closest('.table-row');
+        if (!row) return;
+
+        // ✅ Suppression individuelle
         if (e.target.closest('.btn-delete')) {
-            const row = e.target.closest('.table-row');
-            if (confirm('Supprimer cette personne ?')) {
-                this.app.deletePerson(row.dataset.id);
+            const personId = row.dataset.id;
+            const personName = row.querySelector('.name').textContent;
+            
+            if (confirm(`Supprimer "${personName}" ?`)) {
+                this.app.deletePerson(personId);
             }
+        }
+        
+        // ✅ Checkbox click
+        if (e.target.type === 'checkbox') {
+            this.updateBulkDelete();
         }
     }
 
@@ -69,17 +97,34 @@ export class DatagridModule {
         const query = e.target.value.toLowerCase();
         const filtered = this.persons.filter(person => 
             person.name.toLowerCase().includes(query) ||
-            person.city.toLowerCase().includes(query) ||
+            (person.city || '').toLowerCase().includes(query) ||
             person.role.toLowerCase().includes(query)
         );
         this.renderDatagrid(filtered);
     }
 
+    handleBulkDelete() {
+        const selected = document.querySelectorAll('#table-body input:checked');
+        if (selected.length === 0) return;
+
+        const names = Array.from(selected).map(cb => {
+            const row = cb.closest('.table-row');
+            return row.querySelector('.name').textContent;
+        }).join(', ');
+
+        if (confirm(`Supprimer ${selected.length} personne(s) ?\n${names}`)) {
+            selected.forEach(cb => {
+                this.app.deletePerson(cb.value);
+            });
+        }
+    }
+
     updateBulkDelete() {
-        const count = document.querySelectorAll('.table-body input:checked').length;
+        const count = document.querySelectorAll('#table-body input:checked').length;
         if (this.bulkDeleteBtn) {
             this.bulkDeleteBtn.textContent = count > 0 ? `Supprimer (${count})` : 'Supprimer sélection';
             this.bulkDeleteBtn.style.opacity = count > 0 ? '1' : '0.6';
+            this.bulkDeleteBtn.disabled = count === 0;
         }
     }
 }

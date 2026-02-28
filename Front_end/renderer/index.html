@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Face Recognition App</title>
+    
+    <!-- ✅ CSP COMPLÈT : API + WebSocket + Debug -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self' http://127.0.0.1:8000 ws://127.0.0.1:8000; 
+                   connect-src 'self' http://127.0.0.1:8000 ws://127.0.0.1:8000; 
+                   img-src * data: blob: https:; 
+                   script-src 'self' 'unsafe-inline'; 
+                   style-src 'self' 'unsafe-inline' https:;
+                   font-src 'self' https:;">
+    
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="../node_modules/@fortawesome/fontawesome-free/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +25,10 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-header">
+            <div class="sdr">
             <h1><i class="fas fa-camera-retro"></i> FaceApp</h1>
-            <div class="sidebar-divider"></div>
+            </div>
+            <!-- <div class="sidebar-divider"></div> -->
         </div>
         <nav class="sidebar-nav">
             <button class="nav-tab active" data-tab="webcam">
@@ -53,20 +65,20 @@
                     <!-- Inputs gauche -->
                     <div class="form-inputs">
                         <div class="form-group">
-                            <label>Nom complet <span class="required">*</span></label>
-                            <input type="text" id="name" placeholder="Jean Dupont" required>
+                            <label>Nom complet <span class="required"></span></label>
+                            <input type="text" id="name" placeholder="" required>
                         </div>
                         <div class="form-group">
                             <label>Ville</label>
-                            <input type="text" id="city" placeholder="Antananarivo">
+                            <input type="text" id="city" placeholder="">
                         </div>
                         <div class="form-group">
-                            <label>Rôle <span class="required">*</span></label>
+                            <label>Rôle <span class="required"></span></label>
                             <select id="role" required>
                                 <option value="">Sélectionner...</option>
-                                <option value="admin">Admin</option>
-                                <option value="user">Utilisateur</option>
-                                <option value="guest">Invité</option>
+                                <option value="Etudiant">Etudiant</option>
+                                <option value="employee">Employé</option>
+                                <option value="intern">Stagiaire</option>
                             </select>
                         </div>
                         <button type="submit" class="btn-submit">
@@ -91,16 +103,27 @@
             </div>
         </section>
 
-        <!-- DataGrid -->
+        <!-- ✅ DataGrid + DEBUG INFO -->
         <section id="list-tab" class="tab-content">
             <div class="datagrid-wrapper">
+                <!-- ✅ Debug Panel -->
+                <div class="debug-panel" id="debug-panel" style="background: #f8f9fa; padding: 10px; margin-bottom: 10px; border-radius: 5px; font-size: 12px;">
+                    <div>🔌 API Status: <span id="api-status">Vérification...</span></div>
+                    <div>👥 Personnes: <span id="persons-count">0</span></div>
+                    <div>📁 Backend: <span id="backend-url">http://127.0.0.1:8000</span></div>
+                    <button id="refresh-btn" style="margin-left: 10px; padding: 4px 8px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+                        🔄 Recharger
+                    </button>
+                </div>
+                
                 <div class="datagrid-header">
-                    <h2>Personnes Enregistrées</h2>
+                    <h2>Personnes Enregistrées [<span id="table-count">0</span>]</h2>
                     <div class="header-search">
                         <i class="fas fa-search"></i>
                         <input type="text" id="search-input" placeholder="Rechercher par nom, ville...">
                     </div>
                 </div>
+                
                 <div class="datagrid-table">
                     <div class="table-header">
                         <div class="header-cell"><input type="checkbox" id="select-all"></div>
@@ -112,12 +135,22 @@
                         <div class="header-cell actions">Actions</div>
                     </div>
                     <div class="table-body" id="table-body">
-                        <!-- Rempli par JS -->
+                        <!-- ✅ Message vide par défaut -->
+                        <div id="empty-state" style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-users" style="font-size: 48px; margin-bottom: 10px; opacity: 0.5;"></i>
+                            <div>Aucune personne enregistrée</div>
+                            <div style="font-size: 12px; margin-top: 5px;">Vérifiez que FastAPI tourne sur le port 8000</div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+</div>
+
+<!-- ✅ Console Debug (visible F12) -->
+<div id="debug-console" style="position: fixed; bottom: 10px; right: 10px; background: #000; color: #0f0; padding: 10px; font-family: monospace; font-size: 12px; max-width: 300px; max-height: 200px; overflow-y: auto; display: none; border-radius: 5px; z-index: 9999;">
+    Debug Console
 </div>
 
 <script type="module" src="index.js"></script>
